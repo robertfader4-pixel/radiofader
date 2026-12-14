@@ -34,6 +34,18 @@ const TRACKS = [
       it: 'Un fuoco che diventa ghiaccio: una ballata d\'amore che sanguina lentamente.'
     },
     duration: '2:27'
+  },
+  {
+    file: 'audio/amanecer-de-invierno.mp3',
+    title: 'Amanecer de invierno',
+    lang: 'ES',
+    desc: {
+      ru: 'Рассвет в Буэнос-Айресе: туман, танго и объятие, которое укрощает холод.',
+      es: 'Un amanecer de Buenos Aires: niebla, tango y un abrazo que rinde al frío.',
+      en: 'A Buenos Aires dawn: mist, tango and an embrace that tames the cold.',
+      it: 'Un\'alba di Buenos Aires: nebbia, tango e un abbraccio che doma il freddo.'
+    },
+    duration: '5:08'
   }
 ]
 
