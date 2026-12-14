@@ -3,17 +3,76 @@ const TRACKS = [
     file: 'audio/ya-vizhu-tebya-vo-sne.mp3',
     title: 'Я вижу тебя во сне',
     lang: 'RU',
-    desc: 'Dormida en el último andén, persiguiendo un sueño por la senda de luces amarillas.',
+    desc: {
+      ru: 'Уснула на последнем перроне, догоняя сон по дорожке из жёлтых огней.',
+      es: 'Dormida en el último andén, persiguiendo un sueño por la senda de luces amarillas.',
+      en: 'Asleep on the last platform, chasing a dream down the path of yellow lights.',
+      it: 'Addormentata sull\'ultimo binario, inseguendo un sogno lungo la via di luci gialle.'
+    },
     duration: '3:18'
   },
   {
     file: 'audio/i-tuoi-occhi.mp3',
     title: 'I tuoi occhi',
     lang: 'IT',
-    desc: 'Una Venecia nocturna: máscaras de oro, la laguna susurra bajo el puente.',
+    desc: {
+      ru: 'Ночная Венеция: золотые маски, лагуна шепчет под мостом.',
+      es: 'Una Venecia nocturna: máscaras de oro, la laguna susurra bajo el puente.',
+      en: 'A nocturnal Venice: golden masks, the lagoon whispers under the bridge.',
+      it: 'Una Venezia notturna: maschere d\'oro, la laguna sussurra sotto il ponte.'
+    },
     duration: '3:11'
   }
 ];
+
+const I18N = {
+  ru: {
+    tagline: 'музыка для долгой ночи',
+    now_label: 'СЕЙЧАС ИГРАЕТ',
+    prompt: 'Выбери трек из списка',
+    playlist_title: 'Список треков',
+    playlist_note: 'Список растёт понемногу — возвращайтесь.',
+    title: 'Radio Fader — музыка для долгой ночи',
+    aria: { prev: 'Предыдущий', play: 'Воспроизвести', next: 'Следующий', progress: 'Прогресс' },
+    desc_alt: 'Выбери трек из списка'
+  },
+  es: {
+    tagline: 'música para cruzar la noche',
+    now_label: 'SONANDO AHORA',
+    prompt: 'Elige un track de la lista',
+    playlist_title: 'Lista de tracks',
+    playlist_note: 'La lista crece poco a poco — vuelve pronto.',
+    title: 'Radio Fader — música para cruzar la noche',
+    aria: { prev: 'Anterior', play: 'Reproducir', next: 'Siguiente', progress: 'Progreso' },
+    desc_alt: 'Elige un track de la lista'
+  },
+  en: {
+    tagline: 'music for crossing the night',
+    now_label: 'NOW PLAYING',
+    prompt: 'Pick a track from the list',
+    playlist_title: 'Track list',
+    playlist_note: 'The list grows little by little — come back soon.',
+    title: 'Radio Fader — music for crossing the night',
+    aria: { prev: 'Previous', play: 'Play', next: 'Next', progress: 'Progress' },
+    desc_alt: 'Pick a track from the list'
+  },
+  it: {
+    tagline: 'musica per attraversare la notte',
+    now_label: 'IN ONDA ADESSO',
+    prompt: 'Scegli un brano dalla lista',
+    playlist_title: 'Lista dei brani',
+    playlist_note: 'La lista cresce poco a poco — torna presto.',
+    title: 'Radio Fader — musica per attraversare la notte',
+    aria: { prev: 'Precedente', play: 'Riproduci', next: 'Successivo', progress: 'Avanzamento' },
+    desc_alt: 'Scegli un brano dalla lista'
+  }
+};
+
+let lang = localStorage.getItem('rf-lang') ||
+  ((navigator.language || 'es').toLowerCase().startsWith('ru') ? 'ru' :
+   (navigator.language || 'es').toLowerCase().startsWith('it') ? 'it' :
+   (navigator.language || 'es').toLowerCase().startsWith('en') ? 'en' : 'es');
+if (!I18N[lang]) lang = 'es';
 
 const audio = document.getElementById('audio');
 const nowTitle = document.getElementById('now-title');
@@ -27,6 +86,7 @@ const tCur = document.getElementById('t-cur');
 const tDur = document.getElementById('t-dur');
 const listEl = document.getElementById('tracklist');
 const disc = document.getElementById('disc');
+const langSwitch = document.getElementById('lang-switch');
 
 let current = -1;
 
@@ -35,6 +95,39 @@ function fmt(s) {
   const m = Math.floor(s / 60), sec = Math.floor(s % 60);
   return m + ':' + String(sec).padStart(2, '0');
 }
+
+function applyLang() {
+  const dict = I18N[lang];
+  document.documentElement.lang = lang;
+  document.title = dict.title;
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (dict[key] !== undefined) el.textContent = dict[key];
+  });
+  document.querySelectorAll('[data-i18n-aria]').forEach(el => {
+    const key = el.getAttribute('data-i18n-aria');
+    if (dict.aria[key] !== undefined) el.setAttribute('aria-label', dict.aria[key]);
+  });
+  progress.setAttribute('aria-label', dict.aria.progress);
+  document.querySelectorAll('.lang-btn').forEach(b =>
+    b.classList.toggle('active', b.dataset.lang === lang));
+  renderList();
+  if (current >= 0) {
+    nowTitle.textContent = TRACKS[current].title;
+    nowDesc.textContent = TRACKS[current].desc[lang];
+  } else {
+    nowTitle.textContent = '—';
+    nowDesc.textContent = dict.desc_alt;
+  }
+}
+
+langSwitch.addEventListener('click', e => {
+  const btn = e.target.closest('.lang-btn');
+  if (!btn) return;
+  lang = btn.dataset.lang;
+  localStorage.setItem('rf-lang', lang);
+  applyLang();
+});
 
 function renderList() {
   listEl.innerHTML = '';
@@ -52,7 +145,7 @@ function renderList() {
         '<span class="track-dur"></span>' +
       '</div>';
     li.querySelector('.track-title').textContent = t.title;
-    li.querySelector('.track-desc').textContent = t.desc;
+    li.querySelector('.track-desc').textContent = t.desc[lang];
     li.querySelector('.chip').textContent = t.lang;
     li.querySelector('.track-dur').textContent = t.duration;
     li.addEventListener('click', () => select(i, true));
@@ -65,7 +158,7 @@ function select(i, autoplay) {
   const t = TRACKS[i];
   audio.src = t.file;
   nowTitle.textContent = t.title;
-  nowDesc.textContent = t.desc;
+  nowDesc.textContent = t.desc[lang];
   renderList();
   if (autoplay) play();
 }
@@ -107,5 +200,5 @@ function seek(e) {
 progress.addEventListener('click', seek);
 progress.addEventListener('touchmove', e => seek(e));
 
-renderList();
+applyLang();
 select(0, false);

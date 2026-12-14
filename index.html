@@ -13,10 +13,16 @@
 <div class="glow glow-2"></div>
 
 <header>
+  <div class="lang-switch" id="lang-switch">
+    <button data-lang="ru" class="lang-btn">RU</button>
+    <button data-lang="es" class="lang-btn active">ES</button>
+    <button data-lang="en" class="lang-btn">EN</button>
+    <button data-lang="it" class="lang-btn">IT</button>
+  </div>
   <div class="brand">
     <div class="eq"><span></span><span></span><span></span><span></span></div>
     <h1>RADIO FADER</h1>
-    <p class="tagline">música para cruzar la noche</p>
+    <p class="tagline" data-i18n="tagline">música para cruzar la noche</p>
   </div>
 </header>
 
@@ -24,13 +30,13 @@
   <section class="player-card">
     <div class="disc" id="disc"><div class="disc-inner"></div></div>
     <div class="player-meta">
-      <div class="now-label">SONANDO AHORA</div>
+      <div class="now-label" data-i18n="now_label">SONANDO AHORA</div>
       <div class="now-title" id="now-title">—</div>
-      <div class="now-desc" id="now-desc">Elige un track de la lista</div>
+      <div class="now-desc" id="now-desc" data-i18n="prompt">Elige un track de la lista</div>
       <div class="controls">
-        <button class="btn" id="prev" aria-label="Anterior">⏮</button>
-        <button class="btn main-btn" id="play" aria-label="Reproducir">▶</button>
-        <button class="btn" id="next" aria-label="Siguiente">⏭</button>
+        <button class="btn" id="prev" aria-label="Anterior" data-i18n-aria="prev"></button>
+        <button class="btn main-btn" id="play" aria-label="Reproducir" data-i18n-aria="play"></button>
+        <button class="btn" id="next" aria-label="Siguiente" data-i18n-aria="next"></button>
       </div>
       <div class="progress" id="progress" role="slider" aria-label="Progreso" tabindex="0">
         <div class="progress-fill" id="progress-fill"></div>
@@ -40,8 +46,8 @@
   </section>
 
   <section class="playlist">
-    <h2>Lista de tracks</h2>
-    <p class="playlist-note">La lista crece poco a poco — vuelve pronto.</p>
+    <h2 data-i18n="playlist_title">Lista de tracks</h2>
+    <p class="playlist-note" data-i18n="playlist_note">La lista crece poco a poco — vuelve pronto.</p>
     <ul id="tracklist"></ul>
   </section>
 </main>
