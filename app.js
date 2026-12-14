@@ -96,6 +96,9 @@ const listEl = document.getElementById('tracklist');
 const disc = document.getElementById('disc');
 const langSwitch = document.getElementById('lang-switch');
 
+const ICON_PLAY = "<svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M8 5v14l11-7z\"/></svg>";
+const ICON_PAUSE = "<svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M6 5h4v14H6zM14 5h4v14h-4z\"/></svg>";
+
 let current = -1;
 
 function fmt(s) {
@@ -174,7 +177,7 @@ function select(i, autoplay) {
 function play() {
   if (current < 0) { select(0, false); }
   audio.play().then(() => {
-    playBtn.textContent = '⏸';
+    playBtn.innerHTML = ICON_PAUSE;
     disc.classList.add('spin');
     document.body.classList.add('playing');
   }).catch(() => {});
@@ -182,7 +185,7 @@ function play() {
 
 function pause() {
   audio.pause();
-  playBtn.textContent = '▶';
+  playBtn.innerHTML = ICON_PLAY;
   disc.classList.remove('spin');
   document.body.classList.remove('playing');
 }
