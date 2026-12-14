@@ -22,8 +22,20 @@ const TRACKS = [
       it: 'Una Venezia notturna: maschere d\'oro, la laguna sussurra sotto il ponte.'
     },
     duration: '3:11'
+  },
+  {
+    file: 'audio/amor-doloroso.mp3',
+    title: 'Amor Doloroso',
+    lang: 'ES',
+    desc: {
+      ru: 'Огонь, что тает во льду: баллада о любви, которая кровоточит медленно.',
+      es: 'Un fuego que se apaga en hielo: una balada de amor que sangra lento.',
+      en: 'A fire turning into ice: a ballad of love that bleeds slowly.',
+      it: 'Un fuoco che diventa ghiaccio: una ballata d\'amore che sanguina lentamente.'
+    },
+    duration: '2:27'
   }
-];
+]
 
 const I18N = {
   ru: {
