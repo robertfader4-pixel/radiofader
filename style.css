@@ -100,6 +100,22 @@ main { max-width: 680px; margin: 0 auto; padding: 32px 20px 60px; }
 .progress-fill { height: 100%; width: 0%; border-radius: 3px; background: linear-gradient(90deg, var(--accent), var(--accent2)); }
 .times { display: flex; justify-content: space-between; color: var(--muted); font-size: .75rem; margin-top: 6px; }
 
+.voice {
+  margin-top: 44px;
+  display: flex; gap: 24px; align-items: center;
+  background: linear-gradient(160deg, var(--card), var(--card2));
+  border: 1px solid #2a2a3d; border-radius: 20px;
+  padding: 20px;
+}
+.voice-img {
+  width: 120px; flex: 0 0 auto; border-radius: 14px;
+  border: 1px solid #2a2a3d;
+}
+body.playing .voice-img { animation: bob 2s ease-in-out infinite; }
+@keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+.voice-text h2 { font-size: 1.05rem; letter-spacing: .2em; color: var(--muted); text-transform: uppercase; }
+.voice-bio { color: var(--muted); font-size: .88rem; margin-top: 10px; line-height: 1.55; }
+
 .playlist { margin-top: 44px; }
 .playlist h2 { font-size: 1.05rem; letter-spacing: .2em; color: var(--muted); text-transform: uppercase; }
 .playlist-note { color: var(--muted); font-size: .85rem; margin-top: 6px; }
@@ -132,4 +148,5 @@ footer a:hover { text-decoration: underline; }
   .player-card { flex-direction: column; text-align: center; }
   .now-title, .now-desc { white-space: normal; }
   .lang-switch { top: 14px; right: 14px; }
+  .voice { flex-direction: column; text-align: center; }
 }
