@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Radio Fader — música para cruzar la noche</title>
+<meta name="description" content="Radio Fader: una lista de tracks que crece poco a poco. Escucha en streaming.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📻</text></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="glow glow-1"></div>
+<div class="glow glow-2"></div>
+
+<header>
+  <div class="brand">
+    <div class="eq"><span></span><span></span><span></span><span></span></div>
+    <h1>RADIO FADER</h1>
+    <p class="tagline">música para cruzar la noche</p>
+  </div>
+</header>
+
+<main>
+  <section class="player-card">
+    <div class="disc" id="disc"><div class="disc-inner"></div></div>
+    <div class="player-meta">
+      <div class="now-label">SONANDO AHORA</div>
+      <div class="now-title" id="now-title">—</div>
+      <div class="now-desc" id="now-desc">Elige un track de la lista</div>
+      <div class="controls">
+        <button class="btn" id="prev" aria-label="Anterior">⏮</button>
+        <button class="btn main-btn" id="play" aria-label="Reproducir">▶</button>
+        <button class="btn" id="next" aria-label="Siguiente">⏭</button>
+      </div>
+      <div class="progress" id="progress" role="slider" aria-label="Progreso" tabindex="0">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+      <div class="times"><span id="t-cur">0:00</span><span id="t-dur">0:00</span></div>
+    </div>
+  </section>
+
+  <section class="playlist">
+    <h2>Lista de tracks</h2>
+    <p class="playlist-note">La lista crece poco a poco — vuelve pronto.</p>
+    <ul id="tracklist"></ul>
+  </section>
+</main>
+
+<footer>
+  <p>© 2026 Radio Fader · <a href="https://github.com/robertfader4-pixel" target="_blank" rel="noopener">github.com/robertfader4-pixel</a></p>
+</footer>
+
+<audio id="audio" preload="metadata"></audio>
+<script src="app.js"></script>
+</body>
+</html>
