@@ -47,7 +47,7 @@ const TRACKS = [
     },
     duration: '5:08'
   }
-]
+];
 
 const I18N = {
   ru: {
