@@ -70,6 +70,234 @@ const TRACKS = [
       it: 'Il tuo silenzio accanto al mio: camminare sulla neve, senza paura e senza fretta.'
     },
     duration: '2:58'
+  },
+  {
+    file: 'audio/abrazos-nocturnos-2.mp3',
+    title: 'Abrazos nocturnos II',
+    lang: 'ES',
+    desc: {
+      ru: 'Вторая глава ночных объятий, длящихся до рассвета.',
+      es: 'Un segundo volumen de abrazos que se alargan hasta el alba.',
+      en: 'A second volume of embraces that stretch until dawn.',
+      it: 'Un secondo capitolo di abbracci che durano fino all\''
+    },
+    duration: '3:06'
+  },
+  {
+    file: 'audio/amor-con-notas-musicales.mp3',
+    title: 'Amor con notas musicales',
+    lang: 'ES',
+    desc: {
+      ru: 'Любовь, записанная нотами: звучит раньше, чем её произносят.',
+      es: 'Un amor escrito en pentagramas: suena antes de decirse.',
+      en: 'A love written in staffs — it sounds before it is spoken.',
+      it: 'Un amore scritto in pentagramma: suona prima di essere detto.'
+    },
+    duration: '3:32'
+  },
+  {
+    file: 'audio/amor-silencioso.mp3',
+    title: 'Amor silencioso',
+    lang: 'ES',
+    desc: {
+      ru: 'Любовь, которая не кричит: говорит шёпотом и остаётся навсегда.',
+      es: 'El amor que no grita: se dice bajito y se queda para siempre.',
+      en: 'The love that never shouts: whispered, and it stays forever.',
+      it: 'L\'amore che non urla: lo si dice piano e resta per sempre.'
+    },
+    duration: '3:11'
+  },
+  {
+    file: 'audio/conexion.mp3',
+    title: 'Conexión',
+    lang: 'ES',
+    desc: {
+      ru: 'Две антенны, нашедшие друг друга в ночи: точная настройка.',
+      es: 'Dos antenas que se encuentran en la noche: sintonía exacta.',
+      en: 'Two antennas meeting in the night: a perfect signal.',
+      it: 'Due antenne che si incontrano di notte: sintonia perfetta.'
+    },
+    duration: '2:21'
+  },
+  {
+    file: 'audio/eterno.mp3',
+    title: 'Eterno',
+    lang: 'ES',
+    desc: {
+      ru: 'То, что не проходит и не гаснет: вечное, простое и целое.',
+      es: 'Lo que no pasa no se apaga: eterno, simple y entero.',
+      en: 'What never passes never goes out: eternal, simple, whole.',
+      it: 'Ciò che non passa non si spegne: eterno, semplice e intero.'
+    },
+    duration: '3:09'
+  },
+  {
+    file: 'audio/incomprension-de-amor.mp3',
+    title: 'Incomprensión de amor',
+    lang: 'ES',
+    desc: {
+      ru: 'Когда любовь становится языком, который никто не переводит.',
+      es: 'Cuando amar se vuelve un idioma que nadie traduce.',
+      en: 'When love becomes a language no one translates.',
+      it: 'Quando l\'amore diventa una lingua che nessuno traduce.'
+    },
+    duration: '2:03'
+  },
+  {
+    file: 'audio/la-provocadora.mp3',
+    title: 'La provocadora',
+    lang: 'ES',
+    desc: {
+      ru: 'Острая улыбка и вызывающий взгляд: ночь ей подчиняется.',
+      es: 'Sonrisa afilada y mirada que desafía: la noche le obedece.',
+      en: 'A sharp smile, a defiant gaze — the night obeys her.',
+      it: 'Sorriso affilato e sguardo che sfida: la notte le obbedisce.'
+    },
+    duration: '2:37'
+  },
+  {
+    file: 'audio/las-zemlianikas.mp3',
+    title: 'Las Zemlianikas',
+    lang: 'ES',
+    desc: {
+      ru: 'Земляника из воспоминаний: сладость, что пришла издалека.',
+      es: 'Las fresas del recuerdo: una dulzura que viene de lejos.',
+      en: 'Wild strawberries of memory: a sweetness from far away.',
+      it: 'Le fragole del ricordo: una dolcezza che viene da lontano.'
+    },
+    duration: '2:11'
+  },
+  {
+    file: 'audio/las-manos-y-las-cartas.mp3',
+    title: 'Las manos y las cartas',
+    lang: 'ES',
+    desc: {
+      ru: 'Руки, которые пишут письма, подписанные сердцем ещё раньше.',
+      es: 'Manos que escriben cartas que el corazón firmó antes.',
+      en: 'Hands writing letters the heart already signed.',
+      it: 'Mani che scrivono lettere già firmate dal cuore.'
+    },
+    duration: '3:12'
+  },
+  {
+    file: 'audio/latidos-del-violin.mp3',
+    title: 'Latidos del violín',
+    lang: 'ES',
+    desc: {
+      ru: 'Скрипка, которая бьётся, как влюблённая грудь.',
+      es: 'Un violín que late como un pecho enamorado.',
+      en: 'A violin beating like a loving chest.',
+      it: 'Un violino che batte come un petto innamorato.'
+    },
+    duration: '4:00'
+  },
+  {
+    file: 'audio/locos-de-amor-2.mp3',
+    title: 'Locos de amor (2)',
+    lang: 'ES',
+    desc: {
+      ru: 'Двое безумцев снова: рассудок такой танец не выдержит.',
+      es: 'Dos locos otra vez: la cordura no da este baile.',
+      en: 'Two mad ones again — sanity can\'t dance this.',
+      it: 'Due folli ancora: la ragione non balla così.'
+    },
+    duration: '2:46'
+  },
+  {
+    file: 'audio/nombre-magico.mp3',
+    title: 'Nombre mágico',
+    lang: 'ES',
+    desc: {
+      ru: 'Твоё имя, произнесённое шёпотом, открывает любые двери.',
+      es: 'Tu nombre, dicho bajito, abre cualquier puerta.',
+      en: 'Your name, whispered low, opens every door.',
+      it: 'Il tuo nome, detto piano, apre tutte le porte.'
+    },
+    duration: '3:08'
+  },
+  {
+    file: 'audio/palpitos.mp3',
+    title: 'Pálpitos',
+    lang: 'ES',
+    desc: {
+      ru: 'Пульс, отсчитанный в ритме вальса.',
+      es: 'Palpitaciones contadas en tiempo de vals.',
+      en: 'Heartbeats counted in waltz time.',
+      it: 'Palpitazioni contate a tempo di valzer.'
+    },
+    duration: '2:41'
+  },
+  {
+    file: 'audio/te-amare.mp3',
+    title: 'Te amaré',
+    lang: 'ES',
+    desc: {
+      ru: 'Простое будущее время: обещание, которое не спрашивает разрешения.',
+      es: 'Futuro simple: una promesa que no pide permiso.',
+      en: 'Simple future tense: a promise that asks no permission.',
+      it: 'Futuro semplice: una promessa che non chiede permesso.'
+    },
+    duration: '4:48'
+  },
+  {
+    file: 'audio/tiernos-sentimientos.mp3',
+    title: 'Tiernos sentimientos',
+    lang: 'ES',
+    desc: {
+      ru: 'У нежности тоже есть громкость на полную.',
+      es: 'Lo delicado también sabe ponerse fuerte.',
+      en: 'Tenderness, too, knows how to be loud.',
+      it: 'Anche la tenerezza sa essere forte.'
+    },
+    duration: '3:37'
+  },
+  {
+    file: 'audio/nebo-v-tvoih-obyatiyah.mp3',
+    title: 'Небо в твоих объятиях',
+    lang: 'RU',
+    desc: {
+      ru: 'Небо помещается в объятиях — если объятия эти твои.',
+      es: 'El cielo cabe en un abrazo, si el abrazo es tuyo.',
+      en: 'The sky fits in an embrace, if the embrace is yours.',
+      it: 'Il cielo sta in un abbraccio, se l\'abbraccio è tuo.'
+    },
+    duration: '4:00'
+  },
+  {
+    file: 'audio/revnost.mp3',
+    title: 'Ревность',
+    lang: 'RU',
+    desc: {
+      ru: 'Ревность — это любовь, которая не умеет молчать.',
+      es: 'Los celos son amor que no sabe callar.',
+      en: 'Jealousy is love that can\'t keep quiet.',
+      it: 'La gelosia è un amore che non sa tacere.'
+    },
+    duration: '3:15'
+  },
+  {
+    file: 'audio/ryadom-s-toboy.mp3',
+    title: 'Рядом с тобой',
+    lang: 'RU',
+    desc: {
+      ru: 'Рядом с тобой даже тишина звучит музыкой.',
+      es: 'A tu lado, hasta el silencio suena a música.',
+      en: 'By your side, even silence sounds like music.',
+      it: 'Accanto a te, anche il silenzio suona musica.'
+    },
+    duration: '3:28'
+  },
+  {
+    file: 'audio/spyashaya-krasavitsa.mp3',
+    title: 'Спящая красавица',
+    lang: 'RU',
+    desc: {
+      ru: 'Спящая красавица ждёт не поцелуя — а музыки.',
+      es: 'La bella durmiente no espera un beso: espera música.',
+      en: 'The sleeping beauty waits not for a kiss, but for music.',
+      it: 'La bella addormentata non aspetta un bacio: aspetta musica.'
+    },
+    duration: '3:30'
   }
 ];
 
