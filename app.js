@@ -46,6 +46,30 @@ const TRACKS = [
       it: 'Un\'alba di Buenos Aires: nebbia, tango e un abbraccio che doma il freddo.'
     },
     duration: '5:08'
+  },
+  {
+    file: 'audio/lineas-finas.mp3',
+    title: 'Líneas finas',
+    lang: 'ES',
+    desc: {
+      ru: 'Тонкие линии: рисую нашу историю — строчка за строчкой, без тебя нет моих стихов.',
+      es: 'Dibujar nuestra historia línea a línea: sin vos no hay versos míos.',
+      en: 'Drawing our story line by line — without you, no verses of mine.',
+      it: 'Disegnare la nostra storia riga per riga: senza di te non ci sono i miei versi.'
+    },
+    duration: '2:26'
+  },
+  {
+    file: 'audio/tu-silencio.mp3',
+    title: 'Tu Silencio',
+    lang: 'ES',
+    desc: {
+      ru: 'Твоё молчание рядом с моим: идти по снегу — без страха, без спешки.',
+      es: 'Tu silencio junto al mío: caminar sobre nieve, sin miedo y sin apuro.',
+      en: 'Your silence next to mine: walking on snow, unafraid and unhurried.',
+      it: 'Il tuo silenzio accanto al mio: camminare sulla neve, senza paura e senza fretta.'
+    },
+    duration: '2:58'
   }
 ];
 
@@ -60,6 +84,7 @@ const I18N = {
     voice_bio: 'Оксана, 32 года — певица и автор песен. Сильная, эмоциональная, увлечённая: её голос — сердце Radio Fader.',
     title: 'Radio Fader — музыка для долгой ночи',
     aria: { prev: 'Предыдущий', play: 'Воспроизвести', next: 'Следующий', progress: 'Прогресс' },
+    themes: { nocturno: 'Ночной', romantico: 'Романтический', invierno: 'Зимний рассвет', turquesa: 'Бирюзовый' },
     desc_alt: 'Выбери трек из списка'
   },
   es: {
@@ -72,6 +97,7 @@ const I18N = {
     voice_bio: 'Oxana, 32 años: cantante y autora de sus propias canciones. Fuerte, emocional y apasionada — su voz es el corazón de Radio Fader.',
     title: 'Radio Fader — música para cruzar la noche',
     aria: { prev: 'Anterior', play: 'Reproducir', next: 'Siguiente', progress: 'Progreso' },
+    themes: { nocturno: 'Nocturno', romantico: 'Romántico', invierno: 'Amanecer de invierno', turquesa: 'Turquesa' },
     desc_alt: 'Elige un track de la lista'
   },
   en: {
@@ -84,6 +110,7 @@ const I18N = {
     voice_bio: 'Oxana, 32 — a singer and songwriter. Strong, emotional and passionate: her voice is the heart of Radio Fader.',
     title: 'Radio Fader — music for crossing the night',
     aria: { prev: 'Previous', play: 'Play', next: 'Next', progress: 'Progress' },
+    themes: { nocturno: 'Night', romantico: 'Romantic', invierno: 'Winter dawn', turquesa: 'Turquoise' },
     desc_alt: 'Pick a track from the list'
   },
   it: {
@@ -96,6 +123,7 @@ const I18N = {
     voice_bio: 'Oxana, 32 anni — cantante e autrice delle sue canzoni. Forte, emotiva e appassionata: la sua voce è il cuore di Radio Fader.',
     title: 'Radio Fader — musica per attraversare la notte',
     aria: { prev: 'Precedente', play: 'Riproduci', next: 'Successivo', progress: 'Avanzamento' },
+    themes: { nocturno: 'Notturno', romantico: 'Romantico', invierno: 'Alba d\'inverno', turquesa: 'Turchese' },
     desc_alt: 'Scegli un brano dalla lista'
   }
 };
@@ -119,6 +147,30 @@ const tDur = document.getElementById('t-dur');
 const listEl = document.getElementById('tracklist');
 const disc = document.getElementById('disc');
 const langSwitch = document.getElementById('lang-switch');
+
+const THEMES = ['nocturno', 'romantico', 'invierno', 'turquesa'];
+let theme = localStorage.getItem('rf-theme') || 'nocturno';
+if (!THEMES.includes(theme)) theme = 'nocturno';
+const themeSwitch = document.getElementById('theme-switch');
+
+function applyTheme() {
+  document.body.dataset.theme = theme;
+  localStorage.setItem('rf-theme', theme);
+  const names = I18N[lang].themes;
+  document.querySelectorAll('.theme-dot').forEach(b => {
+    b.classList.toggle('active', b.dataset.theme === theme);
+    const name = names[b.dataset.theme] || b.dataset.theme;
+    b.setAttribute('aria-label', name);
+    b.title = name;
+  });
+}
+
+themeSwitch.addEventListener('click', e => {
+  const btn = e.target.closest('.theme-dot');
+  if (!btn) return;
+  theme = btn.dataset.theme;
+  applyTheme();
+});
 
 const ICON_PLAY = "<svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M8 5v14l11-7z\"/></svg>";
 const ICON_PAUSE = "<svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M6 5h4v14H6zM14 5h4v14h-4z\"/></svg>";
@@ -144,6 +196,7 @@ function applyLang() {
     if (dict.aria[key] !== undefined) el.setAttribute('aria-label', dict.aria[key]);
   });
   progress.setAttribute('aria-label', dict.aria.progress);
+  applyTheme();
   document.querySelectorAll('.lang-btn').forEach(b =>
     b.classList.toggle('active', b.dataset.lang === lang));
   renderList();
