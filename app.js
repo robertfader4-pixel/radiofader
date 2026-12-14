@@ -80,8 +80,6 @@ const I18N = {
     prompt: 'Выбери трек из списка',
     playlist_title: 'Список треков',
     playlist_note: 'Список растёт понемногу — возвращайтесь.',
-    voice_title: 'Голос Radio Fader',
-    voice_bio: 'Оксана, 32 года — певица и автор песен. Сильная, эмоциональная, увлечённая: её голос — сердце Radio Fader.',
     title: 'Radio Fader — музыка для долгой ночи',
     aria: { prev: 'Предыдущий', play: 'Воспроизвести', next: 'Следующий', progress: 'Прогресс' },
     themes: { nocturno: 'Ночной', romantico: 'Романтический', invierno: 'Зимний рассвет', turquesa: 'Бирюзовый' },
@@ -93,8 +91,6 @@ const I18N = {
     prompt: 'Elige un track de la lista',
     playlist_title: 'Lista de tracks',
     playlist_note: 'La lista crece poco a poco — vuelve pronto.',
-    voice_title: 'La voz de Radio Fader',
-    voice_bio: 'Oxana, 32 años: cantante y autora de sus propias canciones. Fuerte, emocional y apasionada — su voz es el corazón de Radio Fader.',
     title: 'Radio Fader — música para cruzar la noche',
     aria: { prev: 'Anterior', play: 'Reproducir', next: 'Siguiente', progress: 'Progreso' },
     themes: { nocturno: 'Nocturno', romantico: 'Romántico', invierno: 'Amanecer de invierno', turquesa: 'Turquesa' },
@@ -106,8 +102,6 @@ const I18N = {
     prompt: 'Pick a track from the list',
     playlist_title: 'Track list',
     playlist_note: 'The list grows little by little — come back soon.',
-    voice_title: 'The voice of Radio Fader',
-    voice_bio: 'Oxana, 32 — a singer and songwriter. Strong, emotional and passionate: her voice is the heart of Radio Fader.',
     title: 'Radio Fader — music for crossing the night',
     aria: { prev: 'Previous', play: 'Play', next: 'Next', progress: 'Progress' },
     themes: { nocturno: 'Night', romantico: 'Romantic', invierno: 'Winter dawn', turquesa: 'Turquoise' },
@@ -119,8 +113,6 @@ const I18N = {
     prompt: 'Scegli un brano dalla lista',
     playlist_title: 'Lista dei brani',
     playlist_note: 'La lista cresce poco a poco — torna presto.',
-    voice_title: 'La voce di Radio Fader',
-    voice_bio: 'Oxana, 32 anni — cantante e autrice delle sue canzoni. Forte, emotiva e appassionata: la sua voce è il cuore di Radio Fader.',
     title: 'Radio Fader — musica per attraversare la notte',
     aria: { prev: 'Precedente', play: 'Riproduci', next: 'Successivo', progress: 'Avanzamento' },
     themes: { nocturno: 'Notturno', romantico: 'Romantico', invierno: 'Alba d\'inverno', turquesa: 'Turchese' },
@@ -256,7 +248,6 @@ function play() {
   audio.play().then(() => {
     playBtn.innerHTML = ICON_PAUSE;
     disc.classList.add('spin');
-    document.body.classList.add('playing');
   }).catch(() => {});
 }
 
@@ -264,7 +255,6 @@ function pause() {
   audio.pause();
   playBtn.innerHTML = ICON_PLAY;
   disc.classList.remove('spin');
-  document.body.classList.remove('playing');
 }
 
 playBtn.addEventListener('click', () => {
