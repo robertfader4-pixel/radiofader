@@ -65,6 +65,37 @@ body {
 .glow-1 { width: 480px; height: 480px; background: var(--glow1); top: -160px; left: -120px; }
 .glow-2 { width: 420px; height: 420px; background: var(--glow2); bottom: -140px; right: -100px; }
 
+.hearts { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+.heart {
+  position: absolute; bottom: -30px;
+  font-size: 13px; width: 1em; height: 1em;
+  background: var(--accent);
+  transform: rotate(45deg);
+  opacity: 0;
+  animation: heart-rise 16s linear infinite;
+}
+.heart::before, .heart::after {
+  content: ''; position: absolute; width: 1em; height: 1em;
+  border-radius: 50%; background: var(--accent);
+}
+.heart::before { left: -.5em; }
+.heart::after { top: -.5em; }
+@keyframes heart-rise {
+  0% { transform: translateY(0) rotate(45deg) scale(.7); opacity: 0; }
+  8% { opacity: .4; }
+  85% { opacity: .18; }
+  100% { transform: translateY(-108vh) rotate(45deg) scale(1.15); opacity: 0; }
+}
+.heart:nth-child(1) { left: 4%; animation-duration: 18s; animation-delay: -2s; }
+.heart:nth-child(2) { left: 17%; animation-duration: 22s; animation-delay: -9s; font-size: 10px; }
+.heart:nth-child(3) { left: 31%; animation-duration: 15s; animation-delay: -5s; }
+.heart:nth-child(4) { left: 44%; animation-duration: 20s; animation-delay: -13s; font-size: 9px; }
+.heart:nth-child(5) { left: 58%; animation-duration: 17s; animation-delay: -1s; }
+.heart:nth-child(6) { left: 70%; animation-duration: 21s; animation-delay: -7s; font-size: 11px; }
+.heart:nth-child(7) { left: 83%; animation-duration: 16s; animation-delay: -11s; }
+.heart:nth-child(8) { left: 94%; animation-duration: 19s; animation-delay: -4s; font-size: 10px; }
+@media (prefers-reduced-motion: reduce) { .heart { animation: none; opacity: 0; } }
+
 header, main, footer { position: relative; z-index: 1; }
 
 header { padding: 56px 24px 8px; text-align: center; }
@@ -105,11 +136,14 @@ header { padding: 56px 24px 8px; text-align: center; }
 
 .brand h1 {
   font-size: clamp(2rem, 6vw, 3.2rem);
-  letter-spacing: .35em; font-weight: 800;
+  font-family: Georgia, 'Times New Roman', serif;
+  letter-spacing: .18em; font-weight: 700;
   background: linear-gradient(90deg, var(--accent), var(--accent2));
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 .tagline { color: var(--muted); margin-top: 8px; letter-spacing: .12em; }
+.brand-alt { color: var(--muted); margin-top: 6px; letter-spacing: .3em; font-size: .78rem; text-transform: uppercase; }
+.fheart { color: var(--accent); vertical-align: -2px; margin: 0 3px; }
 
 .eq { display: inline-flex; gap: 4px; align-items: flex-end; height: 22px; margin-bottom: 12px; }
 .eq span { width: 4px; background: var(--accent); border-radius: 2px; animation: eq 1s ease-in-out infinite; }

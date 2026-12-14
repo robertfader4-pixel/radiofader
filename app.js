@@ -303,7 +303,11 @@ const TRACKS = [
 
 const I18N = {
   ru: {
-    tagline: 'музыка для долгой ночи',
+    tagline: 'наша музыка — вместе',
+    brand: 'Наша любовь',
+    brand_alt: 'Nuestro amor',
+    made_with: 'сделано с любовью',
+
     now_label: 'СЕЙЧАС ИГРАЕТ',
     prompt: 'Выбери трек из списка',
     playlist_title: 'Список треков',
@@ -314,7 +318,11 @@ const I18N = {
     desc_alt: 'Выбери трек из списка'
   },
   es: {
-    tagline: 'música para cruzar la noche',
+    tagline: 'nuestra música, juntos',
+    brand: 'Nuestro amor',
+    brand_alt: 'Наша любовь',
+    made_with: 'hecho con amor',
+
     now_label: 'SONANDO AHORA',
     prompt: 'Elige un track de la lista',
     playlist_title: 'Lista de tracks',
@@ -325,7 +333,11 @@ const I18N = {
     desc_alt: 'Elige un track de la lista'
   },
   en: {
-    tagline: 'music for crossing the night',
+    tagline: 'our music, together',
+    brand: 'Our Love',
+    brand_alt: 'Наша любовь',
+    made_with: 'made with love',
+
     now_label: 'NOW PLAYING',
     prompt: 'Pick a track from the list',
     playlist_title: 'Track list',
@@ -336,7 +348,11 @@ const I18N = {
     desc_alt: 'Pick a track from the list'
   },
   it: {
-    tagline: 'musica per attraversare la notte',
+    tagline: 'la nostra musica, insieme',
+    brand: 'Il nostro amore',
+    brand_alt: 'Наша любовь',
+    made_with: 'fatto con amore',
+
     now_label: 'IN ONDA ADESSO',
     prompt: 'Scegli un brano dalla lista',
     playlist_title: 'Lista dei brani',
@@ -369,8 +385,8 @@ const disc = document.getElementById('disc');
 const langSwitch = document.getElementById('lang-switch');
 
 const THEMES = ['nocturno', 'romantico', 'invierno', 'turquesa'];
-let theme = localStorage.getItem('rf-theme') || 'nocturno';
-if (!THEMES.includes(theme)) theme = 'nocturno';
+let theme = localStorage.getItem('rf-theme') || 'romantico';
+if (!THEMES.includes(theme)) theme = 'romantico';
 const themeSwitch = document.getElementById('theme-switch');
 
 function applyTheme() {

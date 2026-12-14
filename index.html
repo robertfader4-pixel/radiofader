@@ -3,12 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Radio Fader — música para cruzar la noche</title>
-<meta name="description" content="Radio Fader: una lista de tracks que crece poco a poco. Escucha en streaming.">
+<title>Nuestro amor · Наша любовь</title>
+<meta name="description" content="Nuestro amor · Наша любовь: наша музыка, вместе. Nuestra música, juntos.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📻</text></svg>">
 <link rel="stylesheet" href="style.css">
 </head>
-<body data-theme="nocturno">
+<body data-theme="romantico">
+<div class="hearts" aria-hidden="true"><span class="heart"></span><span class="heart"></span><span class="heart"></span><span class="heart"></span><span class="heart"></span><span class="heart"></span><span class="heart"></span><span class="heart"></span></div>
 <div class="glow glow-1"></div>
 <div class="glow glow-2"></div>
 
@@ -21,8 +22,9 @@
   </div>
   <div class="brand">
     <div class="eq"><span></span><span></span><span></span><span></span></div>
-    <h1>RADIO FADER</h1>
-    <p class="tagline" data-i18n="tagline">música para cruzar la noche</p>
+    <h1 data-i18n="brand">Nuestro amor</h1>
+    <p class="brand-alt" data-i18n="brand_alt">Наша любовь</p>
+    <p class="tagline" data-i18n="tagline">nuestra música, juntos</p>
     <div class="theme-switch" id="theme-switch" role="group">
       <button class="theme-dot" data-theme="nocturno" aria-label="Nocturno"></button>
       <button class="theme-dot" data-theme="romantico" aria-label="Romántico"></button>
@@ -59,7 +61,7 @@
 </main>
 
 <footer>
-  <p>© 2026 Radio Fader · <a href="https://github.com/robertfader4-pixel" target="_blank" rel="noopener">github.com/robertfader4-pixel</a></p>
+  <p><svg class="fheart" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg> <span data-i18n="made_with">hecho con amor</span> · © 2026 Nuestro amor · <a href="https://github.com/robertfader4-pixel" target="_blank" rel="noopener">github.com/robertfader4-pixel</a></p>
 </footer>
 
 <audio id="audio" preload="metadata"></audio>
